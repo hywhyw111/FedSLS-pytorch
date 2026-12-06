@@ -1,0 +1,41 @@
+global_config:
+  seed: 42
+  device: "cuda:0"
+  save_checkpoints: true
+
+data_config:
+  data_path: "./data"
+  dataset_name: "CIFAR10"
+  iid: false
+
+fed_config:
+  algorithm: "fedsls"
+  K: 100
+  C: 0.1
+  R: 2000
+  E: 10
+  adapt_epochs: 5
+  B: 64
+  alpha: 0.05
+  tau: 0.5
+  f: 2
+  criterion: "torch.nn.CrossEntropyLoss"
+  optimizer: "torch.optim.SGD"
+
+optim_config:
+  lr: 0.01
+  momentum: 0.9
+
+init_config:
+  init_type: "xavier"
+  init_gain: 1.0
+
+model_config:
+  name: "resnet18"
+  pretrained: true
+  pretrained_path: null
+
+log_config:
+  log_path: "./logs"
+  log_name: "FL.log"
+  use_tensorboard: true

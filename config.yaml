@@ -1,0 +1,41 @@
+global_config:
+  seed: 42
+  device: "cuda:0"
+  save_checkpoints: true
+
+data_config:
+  data_path: "./data"
+  dataset_name: "CIFAR10"
+  iid: false
+
+fed_config:
+  algorithm: "fedsls"   # options: fedsls | fedavg | fedls
+  K: 100                # total number of clients
+  C: 0.1                # fraction of clients sampled per round (S = C * K)
+  R: 2000               # global communication rounds
+  E: 10                 # local SGD epochs per round (synchronization interval I)
+  adapt_epochs: 5       # local task-adaptation epochs before GBP saliency embedding
+  B: 64                 # mini-batch size
+  alpha: 0.05           # Dirichlet concentration parameter Dir(alpha)
+  tau: 0.5              # layer attenuation coefficient w_l = tau^(l-1)
+  f: 2                  # downsampling factor for FedSL ablation (2 | 4 | 8)
+  criterion: "torch.nn.CrossEntropyLoss"
+  optimizer: "torch.optim.SGD"
+
+optim_config:
+  lr: 0.01
+  momentum: 0.9
+
+init_config:
+  init_type: "xavier"
+  init_gain: 1.0
+
+model_config:
+  name: "resnet18"      # options: resnet18 | resnet50 | cnn2 | cnn | twonn | vit
+  pretrained: true
+  pretrained_path: null
+
+log_config:
+  log_path: "./logs"
+  log_name: "FL.log"
+  use_tensorboard: true

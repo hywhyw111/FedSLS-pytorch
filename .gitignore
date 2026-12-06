@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Datasets, logs, and checkpoints
+data/
+logs/
+log/
+save_global_model/
+weight/
+*.pt
+*.pth
+*.pkl
+*.log
+events.out.tfevents.*
+
+# OS and IDE
+.DS_Store
+.vscode/
+.idea/
